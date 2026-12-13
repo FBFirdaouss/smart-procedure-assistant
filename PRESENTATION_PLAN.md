@@ -8,11 +8,13 @@
 
 | Membre | Temps | Slides | Rôle |
 |---|---|---|---|
-| **M1** | 0:00 – 3:00 | 1 à 4 | Contexte et problématique |
-| **M2** | 3:00 – 6:00 | 5 à 6 | Architecture et stack technique |
-| **M3** | 6:00 – 9:00 | 7 à 9 | Partie théorique RAG (1/2) : pourquoi, découper, indexer, rechercher |
-| **M4** | 9:00 – 12:00 | 10 à 12 | Code de la couche intelligente + sécurité et limites |
-| **M5** | 12:00 – 15:00 | 13 à 15 | Démonstration live, évaluation, conclusion |
+| **M1** | 0:00 – 3:00 | 1 à 3 | Le problème (contexte métier et humain) |
+| **M2** | 3:00 – 6:00 | 4 à 6 | La solution : principe RAG, architecture d’intégration, stack |
+| **M3** | 6:00 – 9:00 | 7 à 9 | La théorie : pourquoi le RAG, découper, indexer, rechercher |
+| **M4** | 9:00 – 12:00 | 10 à 12 | La réalisation : le code de la couche intelligente (recherche, génération, indexation + garde-fous) |
+| **M5** | 12:00 – 15:00 | 13 à 15 | La validation : évaluation, démonstration, limites et conclusion |
+
+**Fil conducteur (chaîne des transitions) :** M1 pose le problème → M2 répond « où placer l’IA ? » → M3 explique le principe → M4 montre le code → M5 prouve que ça marche (évaluation + démo) et conclut. Chaque membre termine par la question à laquelle le suivant répond.
 
 **Règles communes**
 
@@ -46,7 +48,7 @@
 
 **À dire :** « Dans une entreprise, le service client est souvent le premier contact. L’agent doit répondre juste, et vite, car le client attend au téléphone. Pour l’aider, il existe des procédures précises, réunies dans l’outil interne OneSource : des centaines, voire des milliers de documents, qui évoluent avec les offres et les règles de l’entreprise. »
 
-#### Slide 3 — Le problème (1:30 – 2:30)
+#### Slide 3 — Le problème (1:30 – 3:00)
 **À afficher :**
 - Un agent ne peut pas tout apprendre par cœur
 - Chercher = d’abord savoir **où** chercher, puis parcourir le document
@@ -55,21 +57,23 @@
 
 **Visuel :** entonnoir documentaire — des milliers de documents → 1 passage utile.
 
-**À dire :** « Le problème n’est pas l’absence d’information, c’est l’accès à l’information. L’agent doit d’abord savoir dans quel document chercher, puis le parcourir. Résultat : le client attend et peut recevoir une réponse incomplète ; l’agent perd du temps et se forme difficilement. »
-
-#### Slide 4 — La question et la solution (2:30 – 3:00)
-**À afficher (gros, centré) :**
-- **Comment permettre à un agent de trouver la bonne procédure en quelques secondes, sans reconstruire le système existant ?**
-- Solution : garder OneSource et ses documents, ajouter une couche IA basée sur le **RAG**
-
-**À dire :** « Notre question centrale : comment trouver la bonne procédure en quelques secondes, sans reconstruire OneSource ? Notre réponse : on conserve l’existant, et on ajoute une couche d’intelligence artificielle, le RAG. »
-**Transition vers M2 :** « Concrètement, où se place cette couche dans l’architecture ? »
+**À dire :** « Le problème n’est pas l’absence d’information, c’est l’accès à l’information. L’agent doit d’abord savoir dans quel document chercher, puis le parcourir. Résultat : le client attend et peut recevoir une réponse incomplète ; l’agent perd du temps et se forme difficilement. Notre question centrale est donc : comment permettre à un agent de trouver la bonne procédure en quelques secondes, sans reconstruire le système existant ? »
+**Transition vers M2 :** « Notre réponse commence par une idée simple : garder OneSource, y ajouter une couche IA — mais où exactement ? »
 
 ---
 
-### M2 — Intégration et stack (3:00 – 6:00)
+### M2 — Solution, intégration et stack (3:00 – 6:00)
 
-#### Slide 5 — Architecture avant / après (3:00 – 4:30)
+#### Slide 4 — La solution : le principe du RAG (3:00 – 3:45)
+**À afficher (gros, centré) :**
+- **Garder OneSource et ses documents, ajouter une couche IA basée sur le RAG**
+- L’agent pose sa question en langage naturel
+- Le système retrouve les passages pertinents, puis le modèle rédige la réponse **avec la source**
+- L’agent vérifie et reste responsable
+
+**À dire :** « Notre solution : conserver OneSource et ses documents, et y ajouter une couche d’intelligence artificielle fondée sur le RAG — génération augmentée par récupération. L’agent pose sa question en langage naturel ; le système recherche les passages pertinents ; puis un modèle de langage rédige la réponse à partir de ces passages, avec un lien vers la source. L’agent vérifie et reste responsable de la réponse donnée au client. »
+
+#### Slide 5 — Architecture avant / après (3:45 – 5:00)
 **À afficher :** un seul schéma, en deux couleurs :
 - **Avant (gris) :** Agent → OneSource → Documents
 - **Après (gris + bleu) :** Agent → OneSource (interface) → API → **service RAG** → base vectorielle + LLM
@@ -77,7 +81,7 @@
 **À dire :** « Avant : l’agent interroge OneSource, qui affiche des documents, et l’agent cherche à la main. Après : on ajoute une zone “Assistant” dans l’interface et un service séparé, le service RAG, accessible par API. Les documents et les droits d’accès existants sont réutilisés tels quels : on ne remplace rien, on ajoute. »
 **Transition :** « Que contient cette couche, techquement ? »
 
-#### Slide 6 — Stack technique (4:30 – 6:00)
+#### Slide 6 — Stack technique (5:00 – 6:00)
 **À afficher (tableau) :**
 
 | Élément | Technologie |
@@ -129,9 +133,9 @@
 
 ---
 
-### M4 — La couche intelligente dans le code + sécurité (9:00 – 12:00)
+### M4 — La couche intelligente dans le code (9:00 – 12:00)
 
-#### Slide 10 — Code ① : la recherche (`RagService`) (9:00 – 10:15)
+#### Slide 10 — Code ① : la recherche (`RagService`) (9:00 – 10:00)
 **À afficher (capture ou extrait du code, police lisible) :**
 ```java
 List<Double> queryEmbedding = embedding.embed(situation);
@@ -147,7 +151,7 @@ Fichier : `service/RagService.java` — à ouvrir dans l’IDE, zoom 150 %, curs
 
 **À dire :** « Voici le cœur. La question est transformée en vecteur. Le seuil dépend du moteur : 0,70 avec Gemini — nous l’avons calibré par mesure : les passages pertinents scorent environ 0,82 à 0,86, le hors-sujet environ 0,54. La recherche est filtrée par département, catégorie, type de client, et par les droits de l’agent — ces droits viennent de son compte connecté, jamais de ce qu’il tape. »
 
-#### Slide 11 — Code ② : la génération (`RagService` + `GeminiService`) (10:15 – 11:00)
+#### Slide 11 — Code ② : la génération (`RagService` + `GeminiService`) (10:00 – 10:45)
 **À afficher :**
 ```java
 String system = """
@@ -163,34 +167,24 @@ Fichiers : `service/RagService.java` (prompt) et `service/GeminiService.java` (a
 
 **À dire :** « On injecte les passages retrouvés dans le prompt, avec une consigne stricte : répondre uniquement à partir d’eux et citer la source de chaque étape. L’appel au modèle passe par LangChain4j. Le résultat est composé des étapes et des sources que l’agent peut ouvrir et vérifier. »
 
-#### Slide 12 — Sécurité et limites (11:00 – 12:00)
+#### Slide 12 — Code ③ : l’indexation et les garde-fous (`DocumentIndexingService`) (10:45 – 12:00)
 **À afficher :**
-- **Fiabilité** : le LLM peut se tromper → l’agent vérifie toujours la source, il reste responsable
-- **Documents** : une procédure obsolète ou contradictoire produit une mauvaise réponse → gouvernance documentaire indispensable
-- **Confidentialité** : droits d’accès respectés dès la recherche ; données personnelles protégées (loi 09-08 au Maroc)
-- **Disponibilité** : si le service IA tombe, OneSource reste utilisable normalement
+```java
+// DocumentIndexingService : Tika → chunks (~800 car.) → embeddings → stockage
+passages.add(new Passage(doc.getId() + "#" + i, doc.getId(), title, department,
+        category, clientType, i, chunkText, embedding.embed(chunkText)));
+vectorStore.index(passages);
+```
+- **Garde-fous intégrés au code :** droits de l’agent appliqués dès la recherche (département du compte connecté, jamais celui tapé par l’utilisateur) ; seuil de pertinence calibré (0,70) ; sources obligatoires sur chaque réponse ; moteur local de secours si la clé API est absente (l’application ne dépend jamais d’un seul fournisseur)
 
-**À dire :** « Trois limites à retenir. D’abord, le modèle peut se tromper : c’est pour cela que chaque réponse est sourcée et que l’agent valide avant de répondre au client. Ensuite, la qualité des documents compte plus que tout : une procédure obsolète donnera une mauvaise réponse. Enfin, la confidentialité : la recherche est limitée aux documents autorisés, et si le service IA tombe en panne, OneSource continue de fonctionner normalement. »
-**Transition vers M5 :** « Voyons maintenant le résultat dans l’application. »
+**À dire :** « Troisième extrait : l’indexation. Chaque document est découpé, chaque passage reçoit son embedding et ses métadonnées, puis tout est stocké. Et les garde-fous sont dans le code lui-même : les droits de l’agent filtrent la recherche dès le départ — un agent ne peut pas faire remonter un document d’un autre département —, le seuil empêche les réponses inventées, et un moteur local prend le relais si l’API est indisponible. »
+**Transition vers M5 :** « Le code est en place. Mais comment sait-on que cela fonctionne vraiment ? »
 
 ---
 
-### M5 — Démonstration, évaluation, conclusion (12:00 – 15:00)
+### M5 — Évaluation, démonstration, limites et conclusion (12:00 – 15:00)
 
-#### Slide 13 — Démonstration live (12:00 – 13:45)
-**Avant de commencer :** backend et frontend déjà lancés, agent connecté (`agent.sc@company.local`), onglet en plein écran, vidéo de secours prête.
-
-**Enchaînement exact (3 questions) :**
-1. **Question directe** (35 s) — taper : « Un client souhaite résilier son abonnement avant la fin de son engagement » → montrer le titre, les étapes, puis cliquer **« Voir le document »** dans les sources.
-   *À dire : « Je décris la situation avec les mots de l’agent ; l’assistant retrouve la procédure et me donne la source. »*
-2. **Question reformulée** (35 s) — taper sans accents, avec d’autres mots : « un client ve resilier son abonement avant la fin de son engageman » → même procédure retrouvée.
-   *À dire : « Je reformule, avec des fautes : la recherche se fait par le sens, pas par les mots exacts. »*
-3. **Question hors documents** (35 s) — taper : « Quelle est la météo demain ? » → demande de précision, aucune procédure inventée.
-   *À dire : « Hors de son périmètre, l’assistant refuse d’inventer et demande une précision. »*
-
-**Plan B obligatoire :** si la démo échoue (réseau, latence), lancer immédiatement la vidéo/captures préparées — ne jamais debugging en public.
-
-#### Slide 14 — Évaluation (13:45 – 14:15)
+#### Slide 13 — Évaluation : comment nous avons vérifié (12:00 – 12:45)
 **À afficher (tableau rempli par VOS tests réels — ne pas inventer les chiffres) :**
 
 | Question test | Document attendu | Retrouvé en tête ? | Temps |
@@ -200,16 +194,29 @@ Fichiers : `service/RagService.java` (prompt) et `service/GeminiService.java` (a
 | Mot de passe oublié… | Mot de passe oublié | ☐ Oui ☐ Non | … s |
 | Sauvegarde serveur… | Restauration de sauvegarde | ☐ Oui ☐ Non | … s |
 
-**Commentaire à dire :** « Nous avons évalué sur un jeu de questions couvrant chaque département : bon document retrouvé, réponse fidèle aux sources, et temps de réponse de quelques secondes — contre une recherche manuelle de plusieurs minutes. Le jeu complet est dans `evaluation/questions.csv`. »
+**À dire :** « Avant de vous montrer l’application, voici comment nous l’avons vérifiée. Nous avons construit un jeu de questions couvrant chaque département — le fichier `evaluation/questions.csv` — et mesuré trois choses : le bon document arrive-t-il en tête des sources ? La réponse est-elle fidèle aux passages ? Et en combien de secondes ? Contre une recherche manuelle de plusieurs minutes, nous obtenons une réponse en quelques secondes. »
+**Transition interne :** « Les chiffres, c’est bien — voici la preuve en direct. »
 
-#### Slide 15 — Conclusion et ouverture (14:15 – 15:00)
+#### Slide 14 — Démonstration live (12:45 – 14:15)
+**Avant de commencer :** backend et frontend déjà lancés, agent connecté (`agent.sc@company.local`), onglet en plein écran, vidéo de secours prête.
+
+**Enchaînement exact (3 questions, ~30 s chacune) :**
+1. **Question directe** — taper : « Un client souhaite résilier son abonnement avant la fin de son engagement » → montrer le titre, les étapes, puis cliquer **« Voir le document »** dans les sources.
+   *À dire : « Je décris la situation avec les mots de l’agent ; l’assistant retrouve la procédure et me donne la source. »*
+2. **Question reformulée** — taper sans accents, avec d’autres mots : « un client ve resilier son abonement avant la fin de son engageman » → même procédure retrouvée.
+   *À dire : « Je reformule, avec des fautes : la recherche se fait par le sens, pas par les mots exacts. »*
+3. **Question hors documents** — taper : « Quelle est la météo demain ? » → demande de précision, aucune procédure inventée.
+   *À dire : « Hors de son périmètre, l’assistant refuse d’inventer et demande une précision. »*
+
+**Plan B obligatoire :** si la démo échoue (réseau, latence), lancer immédiatement la vidéo/captures préparées — ne jamais debugging en public.
+
+#### Slide 15 — Limites, conclusion et ouverture (14:15 – 15:00)
 **À afficher :**
+- **Les limites que nos tests ont montrées :** le LLM peut se tromper (d’où la vérification de la source) ; une procédure obsolète produit une mauvaise réponse ; confidentialité à protéger (droits d’accès dès la recherche, loi 09-08 au Maroc) ; si l’IA tombe, OneSource reste utilisable
 - Le RAG ne remplace **ni OneSource, ni l’agent** : il facilite l’accès à l’information déjà disponible
-- Pour l’agent : du temps gagné, moins de stress, une formation plus facile
-- Pour le client : une réponse plus rapide et fiable
 - **Ouverture :** un agent IA qui prépare certaines actions dans le système (par ex. ouvrir un ticket), **toujours après validation de l’agent humain**
 
-**À dire :** « En conclusion : le RAG ne remplace ni OneSource ni l’agent. Il rend l’information déjà disponible accessible en quelques secondes, avec des sources vérifiables. L’étape suivante serait de préparer des actions dans le système — ouvrir un ticket par exemple — toujours avec la validation de l’agent humain. Merci de votre attention. »
+**À dire :** « Ces tests nous ont aussi montré les limites : le modèle peut se tromper — c’est pour cela que chaque réponse est sourcée et validée par l’agent —, un document obsolète donne une mauvaise réponse, et la confidentialité impose de filtrer dès la recherche. Malgré cela, le bilan est clair : le RAG ne remplace ni OneSource ni l’agent, il rend l’information disponible en quelques secondes. L’étape suivante serait de préparer des actions dans le système, comme ouvrir un ticket, toujours avec la validation d’un humain. Merci de votre attention. »
 
 ---
 
@@ -217,11 +224,11 @@ Fichiers : `service/RagService.java` (prompt) et `service/GeminiService.java` (a
 
 | Membre | Slides à créer | Travail préparatoire |
 |---|---|---|
-| M1 | 1, 2, 3, 4 | Schéma « entonnoir » slide 3 |
-| M2 | 5, 6 | Schéma avant/après en 2 couleurs (slide clé) |
+| M1 | 1, 2, 3 | Schéma « entonnoir » slide 3 |
+| M2 | 4, 5, 6 | Schéma avant/après en 2 couleurs (slide clé) |
 | M3 | 7, 8, 9 | Schéma document → chunks → vecteurs (slide 8) |
-| M4 | 10, 11, 12 | Captures de code dans l’IDE (zoom 150 %) |
-| M5 | 13, 14, 15 | Préparer la démo + vidéo de secours + tableau d’évaluation rempli avec les vrais résultats |
+| M4 | 10, 11, 12 | Captures de code dans l’IDE (zoom 150 % : recherche, génération, indexation) |
+| M5 | 13, 14, 15 | Remplir le tableau d’évaluation avec les vrais résultats + préparer la démo et la vidéo de secours |
 
 **Règles de design :** une idée par slide, maximum 5 puces, gros titres, 1 schéma vaut mieux qu’un paragraphe. Couleurs sobres (bleu foncé + accent), police lisible de loin.
 
@@ -230,7 +237,7 @@ Fichiers : `service/RagService.java` (prompt) et `service/GeminiService.java` (a
 - [ ] Répétition complète ≤ 13 min 30
 - [ ] Backend + frontend lancés, agent connecté, démo testée une fois de bout en bout
 - [ ] Vidéo/captures de la démo prêtes (plan B)
-- [ ] Slides 10–11 : captures de code lisibles depuis le fond de la salle
+- [ ] Slides 10–12 : captures de code lisibles depuis le fond de la salle
 - [ ] Chaque transition entre membres prononcée sans blanc
 - [ ] Une seule personne touche la souris pendant la démo (M5)
 - [ ] Numéro de téléphone / Wi-Fi testés à l’avance ; prévoir un partage de connexion de secours
