@@ -1,0 +1,30 @@
+spring:
+  application:
+    name: smart-procedure-assistant
+  # Mode actuel : 100% local, sans Docker (persistance fichier H2 dans ./data)
+  profiles:
+    default: local
+  datasource:
+    url: ${APP_DB_URL:jdbc:h2:file:./data/assistant;DB_CLOSE_ON_EXIT=FALSE}
+    username: sa
+    password: ""
+    driver-class-name: org.h2.Driver
+  data:
+    mongodb:
+      uri: ${MONGODB_URI:mongodb://localhost:27017/assistant}
+
+server:
+  port: 8080
+
+jwt:
+  secret: ${APP_JWT_SECRET:dev-secret-change-me-in-production}
+  expiration-hours: 8
+
+gemini:
+  api-key: "${GEMINI_API_KEY:}"
+  chat-model: ${GEMINI_CHAT_MODEL:gemini-3.5-flash-lite}
+  embedding-model: ${GEMINI_EMBEDDING_MODEL:gemini-embedding-001}
+
+chroma:
+  base-url: ${CHROMA_BASE_URL:http://localhost:8000}
+  collection: ${CHROMA_COLLECTION:procedures}

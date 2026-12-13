@@ -5,8 +5,20 @@ du client en langage naturel, et l’assistant retourne la procédure adaptée
 (étapes à suivre) **avec le document source**, en se basant uniquement sur les
 documents de procédure contenus dans l’application.
 
-**Stack** : React (JS) + Spring Boot / Java 21, Clean Architecture, RAG
+**Stack** : React (JS) + Spring Boot / Java 21 (architecture en couches
+controller → service → repository), RAG
 (Gemini via LangChain4j si clé fournie, sinon moteur local), Apache Tika.
+
+Backend (`backend/src/main/java/com/company/smartprocedure/`) :
+
+- `controller/` : Auth, Agent, Department, Document, Search, History
+- `service/` : Auth, Agent, Department, Document, Search, Rag,
+  Embedding (interface + Gemini/local), VectorSearch, Gemini, Extraction, Indexing
+- `repository/` : Agent, Department, Document, SearchHistory, SavedProcedure
+  (implémentations JDBC/H2 locales ; MongoDB en profil `prod`)
+- `model/` (+ `enums/` DocumentStatus, ClientType), `dto/request|response/`
+- `config/` (Security, Mongo, Ai, Cors), `exception/`, `security/` (JWT)
+- Configuration : `application.yml`
 
 ## Fonctionnement (sans Docker)
 
