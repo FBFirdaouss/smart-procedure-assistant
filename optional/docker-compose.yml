@@ -1,0 +1,25 @@
+# Profil prod uniquement : infrastructures du RAG.
+# Démarrage : docker compose up -d
+# Puis backend : SPRING_PROFILES_ACTIVE=prod GEMINI_API_KEY=... mvn spring-boot:run
+services:
+  mongodb:
+    image: mongo:7
+    container_name: assistant-mongodb
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongo-data:/data/db
+
+  chroma:
+    image: chromadb/chroma:1.0.0
+    container_name: assistant-chroma
+    ports:
+      - "8000:8000"
+    environment:
+      ANONYMIZED_TELEMETRY: "FALSE"
+    volumes:
+      - chroma-data:/chroma/chroma
+
+volumes:
+  mongo-data:
+  chroma-data:
