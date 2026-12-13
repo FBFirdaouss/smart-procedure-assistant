@@ -13,7 +13,7 @@
 | **M2** | 4:00 – 8:00 | **3.** Présentation de l’application et démonstration (classique) · **4.** Architecture technique et technologies | 5 à 6 | Montrer l’existant |
 | **M3** | 8:00 – 12:00 | **5.** Limites de l’approche classique · **6.** Pourquoi rendre l’application intelligente ? · **7.** Approches possibles et justification du RAG | 7 à 9 | Justifier le choix de l’IA |
 | **M4** | 12:00 – 16:00 | **8.** Principe et fonctionnement du RAG · **9.** Architecture globale enrichie · **10.** Intégration du RAG dans l’application existante | 10 à 12 | Expliquer la technique et le code |
-| **M5** | 16:00 – 20:00 | **11.** Démonstration d’un scénario RAG · **12.** Limites et perspectives d’amélioration · **13.** Bilan et valeur ajoutée · **14.** Perspectives d’évolution | 13 à 15 | Prouver, évaluer, conclure |
+| **M5** | 16:00 – 20:00 | **11.** Démonstration d’un scénario RAG · **12.** Limites et perspectives d’amélioration · **13.** Bilan et valeur ajoutée · **14.** Perspectives d’évolution | 13 à 17 | Évaluer (protocole + résultats), démontrer, limites, bilan et perspectives |
 
 **Fil conducteur :** M1 pose le problème → M2 montre l’application actuelle → M3 justifie l’IA et le choix du RAG → M4 explique le fonctionnement et l’intégration dans le code → M5 démontre, évalue les limites et conclut. Chaque membre termine par la question à laquelle le suivant répond.
 
@@ -180,38 +180,63 @@ String system = """
 **À dire :** « L’intégration s’est faite sans réécrire l’application : un nouveau service RAG, une configuration qui choisit le moteur IA — Spring AI avec Gemini quand la clé est disponible, un moteur local sinon — et les mêmes endpoints. Deux points de robustesse dans le code : le seuil de pertinence, calibré par mesure — 0,70 avec Gemini, les passages pertinents scorent environ 0,82 à 0,86 contre 0,54 hors-sujet — et un prompt strict qui impose de répondre uniquement à partir des passages, avec les sources. »
 **Transition vers M5 :** « Voyons ce que cela donne en situation réelle. »
 
-### M5 — Démonstration, limites, bilan et perspectives (16:00 – 20:00)
+### M5 — Évaluation, démonstration, limites, bilan et perspectives (16:00 – 20:00)
 
-#### Slide 13 — Point 11 : Démonstration d’un scénario avec le RAG (16:00 – 17:45) · [Application]
-**Avant de commencer :** backend et frontend déjà lancés, agent connecté (`agent.sc@company.local`), onglet plein écran, vidéo de secours prête.
+#### Slide 13 — Évaluation : le protocole (16:00 – 16:40) · [Application / Mesure]
+**À afficher :**
+- **Pourquoi évaluer :** une démo réussie ne suffit pas — il faut vérifier si le système est fiable
+- **Jeu de questions :** situations réelles par département (`evaluation/questions.csv`), chacune avec le document attendu
+- **3 critères mesurés :** ① le bon document est-il en tête des sources ? ② la réponse est-elle fidèle aux passages (sources vérifiables) ? ③ en combien de secondes ?
+- **Référence de comparaison :** le temps de recherche manuelle dans OneSource (plusieurs minutes)
 
-**Scénario exact (3 questions) :**
-1. **Question directe** (35 s) — « Un client souhaite résilier son abonnement avant la fin de son engagement » → titre, étapes, puis clic sur **« Voir le document »**.
-   *À dire : « Je décris la situation ; l’assistant retrouve la procédure et me donne la source. »*
-2. **Question reformulée** (35 s) — « un client ve resilier son abonement avant la fin de son engageman » → même procédure retrouvée.
+**À dire :** « Pour terminer, nous avons évalué le système comme on évalue une solution métier : pas seulement en le montrant, mais en le mesurant. Nous avons constitué un jeu de questions couvrant chaque département, avec le document attendu pour chacune, et nous avons mesuré trois critères : le bon document en tête des sources, la fidélité de la réponse aux passages, et le temps de réponse — comparé à la recherche manuelle dans OneSource. »
+
+#### Slide 14 — Évaluation : les résultats (16:40 – 17:20) · [Application / Résultats]
+**À afficher (tableau rempli par VOS tests réels — ne pas inventer les chiffres) :**
+
+| Question test | Document attendu | Retrouvé en tête ? | Temps |
+|---|---|---|---|
+| Résiliation… | Guide de résiliation | ☐ Oui ☐ Non | … s |
+| Congé parental… | Procédure congé parental | ☐ Oui ☐ Non | … s |
+| Mot de passe oublié… | Mot de passe oublié | ☐ Oui ☐ Non | … s |
+| Sauvegarde serveur… | Restauration de sauvegarde | ☐ Oui ☐ Non | … s |
+
+- **Avant (recherche classique) :** plusieurs minutes, plusieurs documents ouverts
+- **Après (assistant) :** quelques secondes, une réponse sourcée
+
+**À dire :** « Voici les résultats sur notre jeu de questions : dans chaque cas, nous vérifions que le document attendu arrive en tête, que les étapes correspondent bien aux passages cités, et nous chronométrons. Le contraste avec l’approche classique est net : de plusieurs minutes de recherche manuelle à quelques secondes de réponse sourcée. »
+**Transition interne :** « Les chiffres, c’est bien — voici la preuve en direct. »
+
+#### Slide 15 — Démonstration d’un scénario avec le RAG (17:20 – 18:50) · [Application]
+**Avant de commencer :** backend et frontend déjà lancés, agent connecté (`agent.sc@company.local`), onglet en plein écran, vidéo de secours prête.
+
+**Enchaînement exact (3 questions, ~30 s chacune) :**
+1. **Question directe** — taper : « Un client souhaite résilier son abonnement avant la fin de son engagement » → montrer le titre, les étapes, puis cliquer **« Voir le document »** dans les sources.
+   *À dire : « Je décris la situation avec les mots de l’agent ; l’assistant retrouve la procédure et me donne la source. »*
+2. **Question reformulée** — taper sans accents, avec d’autres mots : « un client ve resilier son abonement avant la fin de son engageman » → même procédure retrouvée.
    *À dire : « Je reformule, avec des fautes : la recherche se fait par le sens, pas par les mots exacts — c’est la différence avec la recherche classique de la slide 5. »*
-3. **Question hors documents** (35 s) — « Quelle est la météo demain ? » → demande de précision.
-   *À dire : « Hors de son périmètre, l’assistant refuse d’inventer. »*
+3. **Question hors documents** — taper : « Quelle est la météo demain ? » → demande de précision, aucune procédure inventée.
+   *À dire : « Hors de son périmètre, l’assistant refuse d’inventer et demande une précision. »*
 
-**Plan B obligatoire :** si la démo échoue (réseau, latence), lancer immédiatement la vidéo/captures — ne jamais debugging en public.
+**Plan B obligatoire :** si la démo échoue (réseau, latence), lancer immédiatement la vidéo/captures préparées — ne jamais debugging en public.
 
-#### Slide 14 — Point 12 : Limites de la solution et perspectives d’amélioration (17:45 – 18:30) · [Esprit critique]
+#### Slide 16 — Limites de la solution (18:50 – 19:20) · [Esprit critique]
 **À afficher :**
-- Le LLM peut encore se tromper → **l’agent vérifie toujours la source** et reste responsable
-- Une procédure **obsolète ou contradictoire** produit une mauvaise réponse → gouvernance documentaire indispensable
-- **Confidentialité** : droits appliqués dès la recherche, données personnelles protégées (loi 09-08 au Maroc)
-- **Disponibilité et coût** : quotas et latence de l’API externe — compensés par le moteur local de secours ; si l’IA tombe, OneSource reste utilisable
-- PDF 100 % scannés non extractibles sans OCR
+- **Fiabilité :** le LLM peut encore se tromper → l’agent vérifie toujours la source et reste responsable
+- **Documents :** une procédure obsolète ou contradictoire produit une mauvaise réponse → gouvernance documentaire indispensable
+- **Confidentialité :** droits appliqués dès la recherche ; données personnelles protégées (loi 09-08 au Maroc)
+- **Disponibilité / coût :** dépendance à l’API externe (quotas, latence) — compensée par le moteur local de secours ; si l’IA tombe, OneSource reste utilisable
+- **Technique :** PDF 100 % scannés non exploitables sans OCR
 
-**À dire :** « Notre solution a des limites, et nos tests les ont montrées : le modèle peut se tromper, d’où la vérification des sources ; un document obsolète fausse la réponse, d’où l’importance de la gouvernance documentaire ; et la confidentialité impose de filtrer dès la recherche. La limite technique la plus claire est l’absence d’OCR pour les PDF scannés. »
+**À dire :** « Ces résultats montrent aussi nos limites, et nous les assumons : le modèle peut se tromper — d’où la vérification des sources —, un document obsolète fausse la réponse, la confidentialité impose de filtrer dès la recherche, et nous dépendons d’une API externe, avec un moteur local en secours. Les PDF scannés, enfin, exigeraient un OCR que nous n’avons pas intégré. »
 
-#### Slide 15 — Point 13 + 14 : Bilan, valeur ajoutée et perspectives d’évolution (18:30 – 20:00) · [Synthèse]
+#### Slide 17 — Bilan, valeur ajoutée et perspectives d’évolution (19:20 – 20:00) · [Synthèse du module]
 **À afficher :**
-- **Bilan :** temps de recherche divisé par rapport à la recherche manuelle (de plusieurs minutes à quelques secondes) ; réponses fondées sur les documents officiels, traçables ; intégration sans reconstruire OneSource ; formation des agents facilitée
+- **Valeur métier :** temps de recherche divisé par rapport au manuel ; réponses fondées sur les documents officiels et traçables ; formation des agents facilitée ; OneSource conservé et augmenté, pas remplacé
+- **Ce que nous avons appliqué du module :** un principe (augmenter l’existant, sourcer, garder l’humain responsable), des techniques (NLP, embeddings, RAG), des outils (Spring AI/Gemini, Spring Boot, React, Apache Tika) — sur un domaine métier réel
 - **Perspectives :** préparer des actions dans le système (ouvrir un ticket, après validation humaine) ; analyser conversations et feedbacks pour améliorer le corpus ; recherche hybride et OCR ; base vectorielle dédiée (ChromaDB) quand le corpus grandira
-- **Ouverture finale :** le RAG ne remplace ni l’outil ni l’agent — il rend l’information déjà disponible accessible en quelques secondes.
 
-**À dire :** « Pour conclure : par rapport à l’approche classique, l’agent gagne un temps considérable — de plusieurs minutes de recherche à quelques secondes — avec des réponses sourcées et vérifiables, sans avoir reconstruit OneSource. Les perspectives sont claires : faire préparer des actions par l’IA après validation humaine, analyser les conversations pour améliorer les documents, et industrialiser la recherche. Le RAG ne remplace ni l’outil ni l’agent : il facilite l’accès à l’information déjà disponible. Merci de votre attention. »
+**À dire :** « Pour conclure : par rapport à l’approche classique, l’agent gagne un temps considérable et obtient des réponses sourcées et vérifiables, sans avoir reconstruit OneSource. C’est exactement la démarche du module : un principe — augmenter l’existant en gardant l’humain responsable —, des techniques — le NLP et le RAG —, et des outils concrets, appliqués à un domaine métier réel. La suite logique serait de préparer des actions dans le système, comme ouvrir un ticket, toujours après validation humaine. Merci de votre attention. »
 
 ---
 
@@ -223,14 +248,14 @@ String system = """
 | M2 | 5, 6 | Captures de l’application classique (connexion, Documents), schéma d’architecture 3 tiers + tableau de stack |
 | M3 | 7, 8, 9 | Tableau comparatif LLM seul / recherche classique / fine-tuning / RAG (slide 9) |
 | M4 | 10, 11, 12 | Schéma pipeline RAG (slide 10), schéma avant/après (slide 11), captures de code IDE (slide 12) |
-| M5 | 13, 14, 15 | Préparer la démo + vidéo de secours, liste des limites issues des tests réels |
+| M5 | 13, 14, 15, 16, 17 | Remplir le tableau d’évaluation avec les vrais résultats (slides 13-14), préparer la démo et la vidéo de secours (slide 15), limites issues des tests réels (slide 16) |
 
 **Règles de design :** une idée par slide, maximum 5 puces, gros titres, étiquette discrète de la logique du module (Principe / Technique / Outil / Application), couleurs sobres (gris = existant, bleu = ajout IA), police lisible de loin.
 
 ## Checklist de répétition (à faire 2 fois, chronomètre en main)
 
 - [ ] Répétition complète ≤ 18 min 30
-- [ ] Backend + frontend lancés, agent connecté, démo classique (slide 5) et démo RAG (slide 13) testées de bout en bout
+- [ ] Backend + frontend lancés, agent connecté, démo classique (slide 5) et démo RAG (slide 15) testées de bout en bout
 - [ ] Vidéo/captures de secours prêtes
 - [ ] Slide 12 : captures de code lisibles depuis le fond de la salle
 - [ ] Chaque transition entre membres prononcée sans blanc
