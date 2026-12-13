@@ -106,15 +106,15 @@ M1 pose le problème → M2 place la solution dans l’architecture → M3 expli
 |---|---|
 | Interface | React (JavaScript) |
 | Backend | Java 21 + Spring Boot, en couches controller → service → repository |
-| IA — génération | **Gemini via LangChain4j** (`gemini-3.5-flash-lite`) |
-| IA — embeddings | **Gemini Embedding via LangChain4j** (`gemini-embedding-001`) |
+| IA — génération | **Gemini via Spring AI** (`gemini-3.5-flash-lite`) |
+| IA — embeddings | **Gemini Embedding via Spring AI** (`gemini-embedding-001`) |
 | Lecture des documents | **Apache Tika** (PDF, Word, TXT → texte) |
 | Recherche vectorielle | Vecteurs stockés en base locale + similarité cosinus (ChromaDB en option future) |
 | Persistance locale | H2 en fichier (JDBC) — documents, vecteurs, historique |
 | Sécurité | JWT signé HMAC — les droits viennent du compte connecté |
 | Secours hors API | Moteur local (embeddings par hachage + extraction de passages) |
 
-**À dire :** « Côté application, du classique : React et Spring Boot. Pour l’intelligence, nous utilisons Gemini via la librairie LangChain4j — un modèle pour générer, un modèle pour représenter le sens des textes. Apache Tika lit les documents. Et tout tourne en local, sans Docker, avec un moteur de secours si la clé API n’est pas disponible : en entreprise, une solution IA doit rester utilisable même quand un service externe tombe. »
+**À dire :** « Côté application, du classique : React et Spring Boot. Pour l’intelligence, nous utilisons Gemini via la librairie Spring AI — un modèle pour générer, un modèle pour représenter le sens des textes. Apache Tika lit les documents. Et tout tourne en local, sans Docker, avec un moteur de secours si la clé API n’est pas disponible : en entreprise, une solution IA doit rester utilisable même quand un service externe tombe. »
 **Transition vers M3 :** « Maintenant, le principe technique qui rend tout cela possible : pourquoi le RAG ? »
 
 ---
@@ -182,9 +182,9 @@ String system = """
 String answer = llm.generate(system, "Situation de l'agent :\n" + situation
         + "\n\nPassages documentaires :\n" + context);
 ```
-Fichiers : `service/RagService.java` (prompt) et `service/GeminiService.java` (appel LangChain4j/Gemini).
+Fichiers : `service/RagService.java` (prompt) et `service/GeminiService.java` (appel Spring AI/Gemini).
 
-**À dire :** « On injecte les passages retrouvés dans le prompt, avec une consigne stricte : répondre uniquement à partir d’eux et citer la source de chaque étape. L’appel au modèle passe par LangChain4j, ce qui nous permet de changer de modèle sans toucher au reste de l’application. Le résultat — étapes et sources — est ce que l’agent peut ouvrir et vérifier. »
+**À dire :** « On injecte les passages retrouvés dans le prompt, avec une consigne stricte : répondre uniquement à partir d’eux et citer la source de chaque étape. L’appel au modèle passe par Spring AI, ce qui nous permet de changer de modèle sans toucher au reste de l’application. Le résultat — étapes et sources — est ce que l’agent peut ouvrir et vérifier. »
 
 #### Slide 12 — Code ③ : l’indexation et les choix techniques (10:45 – 12:00) · [Outils / Arbitrages]
 **À afficher :**
@@ -233,7 +233,7 @@ vectorStore.index(passages);
 #### Slide 15 — Limites, conclusion et perspectives (14:15 – 15:00) · [Synthèse du module]
 **À afficher :**
 - **Les limites que nos tests ont montrées :** le LLM peut se tromper (l’agent vérifie la source) ; une procédure obsolète fausse la réponse ; confidentialité à protéger (droits dès la recherche, loi 09-08 au Maroc) ; si l’IA tombe, OneSource reste utilisable
-- **Ce que nous avons appliqué du module :** un principe (augmenter l’existant, sourcer, garder l’humain responsable), des techniques (NLP, embeddings, RAG), des outils (Gemini/LangChain4j, Spring Boot, React, Apache Tika) — sur un domaine métier réel
+- **Ce que nous avons appliqué du module :** un principe (augmenter l’existant, sourcer, garder l’humain responsable), des techniques (NLP, embeddings, RAG), des outils (Gemini/Spring AI, Spring Boot, React, Apache Tika) — sur un domaine métier réel
 - **Perspectives :** préparer des actions dans le système (ouvrir un ticket, après validation humaine), analyse des conversations et des feedbacks pour améliorer le corpus, recherche hybride et OCR pour les PDF scannés
 
 **À dire :** « Nos tests ont aussi montré les limites : le modèle peut se tromper — d’où la vérification des sources —, un document obsolète fausse la réponse, et la confidentialité impose de filtrer dès la recherche, conformément à la loi 09-08. En résumé, nous avons appliqué la démarche du module : un principe — augmenter l’existant en gardant l’humain responsable —, des techniques — le NLP et le RAG —, et des outils concrets, sur un domaine métier réel. La suite logique serait de préparer des actions dans le système, comme ouvrir un ticket, toujours après validation humaine. Merci de votre attention. »

@@ -77,7 +77,7 @@ Generation*) :
 2. Le système recherche les passages pertinents dans les documents internes
    (recherche par le **sens**, via des embeddings), limités aux documents que
    l’agent est autorisé à voir.
-3. Un modèle de langage (LLM, Gemini via LangChain4j) rédige la réponse
+3. Un modèle de langage (LLM, Gemini via Spring AI) rédige la réponse
    **à partir de ces passages uniquement**, avec le lien vers la source.
 4. Si rien de pertinent n’est trouvé, l’assistant demande une précision
    au lieu d’inventer.

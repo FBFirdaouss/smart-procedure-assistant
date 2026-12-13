@@ -18,9 +18,22 @@
 
     <properties>
         <java.version>21</java.version>
-        <langchain4j.version>1.25.0</langchain4j.version>
+        <spring-ai.version>1.1.8</spring-ai.version>
         <tika.version>3.1.0</tika.version>
     </properties>
+
+    <dependencyManagement>
+        <dependencies>
+            <!-- Spring AI : versions gérées pour les modules IA -->
+            <dependency>
+                <groupId>org.springframework.ai</groupId>
+                <artifactId>spring-ai-bom</artifactId>
+                <version>${spring-ai.version}</version>
+                <type>pom</type>
+                <scope>import</scope>
+            </dependency>
+        </dependencies>
+    </dependencyManagement>
 
     <dependencies>
         <dependency>
@@ -47,16 +60,14 @@
             <scope>runtime</scope>
         </dependency>
 
-        <!-- LangChain4j + Gemini (profil prod) -->
+        <!-- Spring AI + Google GenAI (Gemini) : chat + embeddings -->
         <dependency>
-            <groupId>dev.langchain4j</groupId>
-            <artifactId>langchain4j</artifactId>
-            <version>${langchain4j.version}</version>
+            <groupId>org.springframework.ai</groupId>
+            <artifactId>spring-ai-google-genai</artifactId>
         </dependency>
         <dependency>
-            <groupId>dev.langchain4j</groupId>
-            <artifactId>langchain4j-google-ai-gemini</artifactId>
-            <version>${langchain4j.version}</version>
+            <groupId>org.springframework.ai</groupId>
+            <artifactId>spring-ai-google-genai-embedding</artifactId>
         </dependency>
 
         <!-- Apache Tika : extraction PDF / texte -->

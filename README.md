@@ -7,7 +7,7 @@ documents de procédure contenus dans l’application.
 
 **Stack** : React (JS) + Spring Boot / Java 21 (architecture en couches
 controller → service → repository), RAG
-(Gemini via LangChain4j si clé fournie, sinon moteur local), Apache Tika.
+(Gemini via Spring AI si clé fournie, sinon moteur local), Apache Tika.
 
 Backend (`backend/src/main/java/com/company/smartprocedure/`) :
 
@@ -29,7 +29,7 @@ Aucun service externe requis par défaut :
   stockés — les données survivent aux redémarrages.
 - **Recherche vectorielle locale** : embeddings stockés en base, similarité cosinus.
 - **IA** : si `GEMINI_API_KEY` est définie → Gemini (`gemini-3.5-flash-lite` +
-  `gemini-embedding-001`, via LangChain4j) ; sinon moteur local de secours
+  `gemini-embedding-001`, via Spring AI) ; sinon moteur local de secours
   (hachage lexical + extraction des passages), 100 % hors-ligne.
 
 Au premier démarrage, l’application contient déjà **10 documents de procédure**

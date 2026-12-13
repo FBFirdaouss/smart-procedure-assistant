@@ -1,10 +1,15 @@
 package com.company.smartprocedure.service;
 
-import com.company.smartprocedure.service.GenerationService;
-import dev.langchain4j.model.chat.ChatModel;
-import dev.langchain4j.model.googleai.GoogleAiGeminiChatModel;
+import com.google.genai.Client;
+import org.springframework.ai.chat.model.ChatModel;
+import org.springframework.ai.chat.prompt.Prompt;
+import org.springframework.ai.google.genai.GoogleGenAiChatModel;
+import org.springframework.ai.google.genai.GoogleGenAiChatOptions;
 
-/** Génération Gemini via LangChain4j (instancié par AiConfig quand une clé est fournie). */
+/**
+ * Génération Gemini via Spring AI (GoogleGenAiChatModel).
+ * Instancié par AiConfig uniquement quand une clé API est fournie.
+ */
 public class GeminiService implements GenerationService {
 
     private final String apiKey;
@@ -22,8 +27,14 @@ public class GeminiService implements GenerationService {
             throw new IllegalStateException("GEMINI_API_KEY manquante : définissez la variable d'environnement.");
         }
         if (model == null) {
-            model = GoogleAiGeminiChatModel.builder().apiKey(apiKey).modelName(modelName).build();
+            Client client = Client.builder().apiKey(apiKey).build();
+            var options = GoogleGenAiChatOptions.builder().model(modelName).build();
+            model = GoogleGenAiChatModel.builder()
+                    .genAiClient(client)
+                    .defaultOptions(options)
+                    .build();
         }
-        return model.chat(systemPrompt + "\n\n" + userPrompt);
+        var response = model.call(new Prompt(systemPrompt + "\n\n" + userPrompt));
+        return response.getResult().getOutput().getText();
     }
 }
